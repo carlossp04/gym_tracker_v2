@@ -10,7 +10,9 @@ import {
 // --- COMPONENTE PUBLICIDAD (Placeholder) ---
 const AdBanner = ({ slotId, format = "auto", className = "" }) => {
   return (
-    <div className={`w-full flex justify-center my-6 ${className}`}>
+    // CAMBIO CLAVE: Usamos 'py-6' (padding) en vez de 'my-6' (margin).
+    // Esto evita que el margen "se salga" del contenedor principal y muestre el fondo blanco del body.
+    <div className={`w-full flex justify-center py-6 ${className}`}>
       <div className="w-full max-w-4xl h-24 bg-gray-200 dark:bg-gray-800 border-2 border-dashed border-gray-400 dark:border-gray-600 rounded-lg flex flex-col items-center justify-center text-gray-500 text-xs p-2 select-none">
         <span className="font-bold flex items-center gap-1 text-sm"><DollarSign size={16}/> Publicidad</span>
         <span className="text-[10px] text-center mt-1 hidden sm:block">
@@ -1363,7 +1365,9 @@ export default function GymApp() {
       
       {/* SECCIÓN DE PUBLICIDAD (PLACEHOLDER) - Visible solo en Dashboard */}
       {view === 'dashboard' && (
-          <AdBanner slotId="dashboard-bottom" />
+          <div className="pb-10"> {/* Padding extra para que el anuncio no toque el borde */}
+              <AdBanner slotId="dashboard-bottom" />
+          </div>
       )}
       </div>
     </div>
